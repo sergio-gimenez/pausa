@@ -1,0 +1,52 @@
+:root {
+  --base: #DCE6EA; --level: #F5B82E; --ink: #1B2440;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --base: #1B2440; --level: #6B4A0E; --ink: #F6EBD0; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--base); color: var(--ink); font: 400 15px/1.45 system-ui, sans-serif; }
+h1 { margin: 0; font-weight: 650; line-height: 1.1; letter-spacing: -0.02em; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: var(--ink); }
+button {
+  min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 8px;
+  background: transparent; font-weight: 600; cursor: pointer;
+}
+button.solid { background: var(--ink); color: var(--base); }
+button.plain {
+  min-height: 0; padding: 4px 0; border: 0; text-align: left;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Popup */
+.popup { width: 300px; padding: 20px; position: relative; }
+.popup .level {
+  position: fixed; inset: 0; z-index: -1;
+  background: var(--level); transform-origin: bottom; transform: scaleY(0);
+}
+.popup h1 { font-size: 26px; font-variant-numeric: tabular-nums; }
+.popup .durations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.popup .durations button { padding: 0; }
+.popup .wide { width: 100%; margin-top: 8px; }
+.popup .durations.two { grid-template-columns: repeat(2, 1fr); margin-top: 8px; }
+.popup #notice { margin-top: 8px; }
+.popup #until { margin: 4px 0 8px; }
+.popup #breaks { margin-top: 20px; }
+.popup footer { display: grid; justify-items: start; gap: 4px; margin-top: 20px; }
+
+/* Options */
+.options { max-width: 560px; margin: 0 auto; padding: 56px 24px; }
+.options h1 { font-size: 34px; }
+.options label { display: block; margin-top: 28px; font-weight: 600; }
+.options .hint { margin-top: 4px; }
+.options textarea, .options input {
+  margin-top: 8px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 8px; background: transparent;
+}
+.options textarea { display: block; width: 100%; min-height: 220px; resize: vertical; line-height: 1.6; }
+.options input { width: 96px; }
+.options button { margin-top: 32px; }
+.options output { display: block; min-height: 1.45em; margin-top: 12px; }

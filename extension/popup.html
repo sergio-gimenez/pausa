@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Pausa</title>
+    <link rel="stylesheet" href="pages.css">
+    <script src="rules.js" defer></script>
+    <script src="popup.js" defer></script>
+  </head>
+  <body class="popup">
+    <div class="level" id="level"></div>
+    <section id="off" hidden>
+      <h1>Focus apagado</h1>
+      <p id="notice">Con el focus encendido, Pausa mira la dirección de las páginas que abres para saber si están en tu lista. No la guarda y no sale de tu navegador. Al encenderlo, aceptas que lo haga.</p>
+      <div class="durations">
+        <button type="button" data-mins="25">25 min</button>
+        <button type="button" data-mins="50">50 min</button>
+        <button type="button" data-mins="90">90 min</button>
+      </div>
+      <button type="button" class="wide" data-mins="0">Hasta que lo apague</button>
+    </section>
+    <section id="on" hidden>
+      <h1 id="left"></h1>
+      <p id="until"></p>
+      <button type="button" class="wide solid" id="resume">Reactivar ya</button>
+      <button type="button" class="wide" id="stop">Apagar focus</button>
+      <div id="breaks">
+        <p>Desactivar durante</p>
+        <div class="durations two">
+          <button type="button" data-break="30">30 min</button>
+          <button type="button" data-break="60">1 h</button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <button type="button" class="plain" id="add" hidden></button>
+      <button type="button" class="plain" id="edit">Editar webs y tiempos</button>
+    </footer>
+  </body>
+</html>
