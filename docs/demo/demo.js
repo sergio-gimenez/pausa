@@ -3,7 +3,23 @@ const page = document.getElementById('page');
 const address = document.getElementById('address');
 const home = document.getElementById('home');
 const SITES = ['x.com', 'youtube.com', 'web.whatsapp.com', 'reddit.com'];
-const text = PausaText.get('en');
+const outside = parent.document.body;
+const lang = parent.document.documentElement.lang === 'es' ? 'es' : 'en';
+const text = PausaText.get(lang);
+const say = {
+  en: {
+    newTab: 'New tab', whereTo: 'Where to?', pick: 'Focus is on. Open a site from your list:',
+    back: 'Back to your work.', again: 'That is all it does. Try another one:',
+    inside: 'You are in.', covers: (site) => `After 5 minutes, Pausa covers ${site} and asks again.`, reopen: 'Open it again',
+  },
+  es: {
+    newTab: 'Nueva pestaña', whereTo: '¿Adónde vas?', pick: 'El focus está encendido. Abre una web de tu lista:',
+    back: 'De vuelta a lo tuyo.', again: 'Eso es todo lo que hace. Prueba con otra:',
+    inside: 'Ya estás dentro.', covers: (site) => `Pasados 5 minutos, Pausa tapa ${site} y vuelve a preguntar.`, reopen: 'Abrirla otra vez',
+  },
+}[lang];
+document.documentElement.lang = lang;
+home.setAttribute('aria-label', say.newTab);
 let gate;
 
 // The extension puts the focus on "Go back". Here that would scroll the page
@@ -15,7 +31,6 @@ HTMLElement.prototype.focus = function () { if (document.hasFocus()) focus.call(
 // The pause screen follows the system. Here it has to follow the site.
 const colours = new CSSStyleSheet();
 colours.replaceSync('.gate { --base: var(--gate-base); --level: var(--gate-level); --ink: var(--gate-ink); }');
-const outside = parent.document.body;
 function followScheme() {
   document.documentElement.dataset.scheme = outside.dataset.mdColorScheme === 'slate' ? 'dark' : 'light';
 }
@@ -25,7 +40,7 @@ followScheme();
 function show(where, ...content) {
   gate?.abort();
   address.textContent = where;
-  home.disabled = where === 'New tab';
+  home.disabled = where === say.newTab;
   page.replaceChildren(...content);
 }
 
@@ -41,8 +56,8 @@ function sheet(title, line, buttons) {
   return node;
 }
 
-function newTab(title = 'Where to?', line = 'Focus is on. Open a site from your list:') {
-  show('New tab', sheet(title, line, SITES.map((site) => [site, () => open(site)])));
+function newTab(title = say.whereTo, line = say.pick) {
+  show(say.newTab, sheet(title, line, SITES.map((site) => [site, () => open(site)])));
 }
 
 function open(site) {
@@ -52,10 +67,10 @@ function open(site) {
   const root = host.attachShadow({ mode: 'open' });
   PausaGate.mount(root, {
     question: text.askEnter(site),
-    state: { lang: 'en', waitSecs: 5, allowMins: 5, focusUntil: Date.now() + 33 * 60_000, breakUntil: 0 },
-    onBack: () => newTab('Back to your work.', 'That is all it does. Try another one:'),
-    onEnter: () => show(site, sheet('You are in.', `After 5 minutes, Pausa covers ${site} and asks again.`,
-      [['Open it again', () => open(site)]])),
+    state: { lang, waitSecs: 5, allowMins: 5, focusUntil: Date.now() + 33 * 60_000, breakUntil: 0 },
+    onBack: () => newTab(say.back, say.again),
+    onEnter: () => show(site, sheet(say.inside, say.covers(site),
+      [[say.reopen, () => open(site)]])),
     signal: gate.signal,
   });
   root.adoptedStyleSheets.push(colours);

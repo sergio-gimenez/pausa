@@ -1,14 +1,15 @@
 name: Docs
 
-# Builds the Zensical site in docs/ and publishes it to GitHub Pages at
+# Builds the Zensical site, in English and Spanish, and publishes it to GitHub Pages at
 # pausa.sergiogimenez.com whenever something it shows changes on main.
 on:
   push:
     branches: [main]
     paths:
       - "docs/**"
-      - "zensical.toml"
-      - "PRIVACY.md"
+      - "i18n/**"
+      - "zensical*.toml"
+      - "PRIVACY*.md"
       - "store/icon.svg"
       - "extension/*.js"
       - ".github/workflows/docs.yml"
@@ -35,6 +36,7 @@ jobs:
           cache-dependency-path: docs/requirements.txt
       - run: pip install -r docs/requirements.txt
       - run: zensical build --strict
+      - run: zensical build --strict -f zensical.es.toml
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public

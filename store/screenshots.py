@@ -1,4 +1,4 @@
-"""Regenerates the store images in store/es and store/en, and the menus in docs/assets. Real screens; only the frame around the menus is added."""
+"""Regenerates the store images in store/es and store/en, and the menus on the website. Real screens; only the frame around the menus is added."""
 import asyncio, base64, pathlib, subprocess, tempfile, time
 from playwright.async_api import async_playwright
 R=pathlib.Path(__file__).resolve().parent.parent; T=pathlib.Path(tempfile.mkdtemp(prefix='pausa-'))
@@ -26,9 +26,9 @@ async def main():
             p=await ctx.new_page(); await p.set_viewport_size({'width':300,'height':h}); await p.goto(base+'/popup.html'); await p.wait_for_timeout(500)
             cdp=await ctx.new_cdp_session(p); await cdp.send('Emulation.setDeviceMetricsOverride',{'width':300,'height':h,'deviceScaleFactor':2,'mobile':False}); await p.wait_for_timeout(300)
             pops[key]=uri(base64.b64decode((await cdp.send('Page.captureScreenshot',{'format':'png'}))['data']))
-            for scheme in ('light','dark') if lang=='en' else ():
+            for scheme in ('light','dark'):
                 await p.emulate_media(color_scheme=scheme); await p.wait_for_timeout(200)
-                (R/'docs/assets'/f'menu-{key}-{scheme}.png').write_bytes(base64.b64decode((await cdp.send('Page.captureScreenshot',{'format':'png'}))['data']))
+                (R/{'en':'docs','es':'i18n/es'}[lang]/'assets'/f'menu-{key}-{scheme}.png').write_bytes(base64.b64decode((await cdp.send('Page.captureScreenshot',{'format':'png'}))['data']))
             await p.close()
         await pop('off',230); await sw.evaluate("Pausa.start(50).then(Pausa.load).then(s=>Pausa.save({focusFrom:s.focusFrom-17*60000,focusUntil:s.focusUntil-17*60000}))"); await asyncio.sleep(.6)
         await pop('on',300); await gate('https://www.reddit.com/','light',1900,'1-pause.png'); await gate('https://www.youtube.com/','dark',2300,'3-dark.png')

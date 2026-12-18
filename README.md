@@ -58,7 +58,7 @@ Pausa makes no network requests, and its content security policy does not let it
 
 There is no build step. `python3 test/e2e.py` runs everything in a throwaway Chromium; it needs Playwright for Python, OpenSSL and `/usr/bin/chromium`. `./package.sh` builds the zip for the Chrome Web Store, and `store/screenshots.py` redoes its images.
 
-The website is in `docs/`, made with [Zensical](https://zensical.org): `zensical serve` shows it. Its demo runs the extension's own pause screen.
+The website is made with [Zensical](https://zensical.org), in English (`docs/`) and Spanish (`i18n/es/`). `zensical serve` shows the first, and `zensical serve -f zensical.es.toml` the second. Its demo runs the extension's own pause screen.
 
 | File | What it does |
 |---|---|
