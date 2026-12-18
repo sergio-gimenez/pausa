@@ -1,4 +1,4 @@
-importScripts('rules.js');
+importScripts('rules.js', 'strings.js');
 
 const GATE = chrome.runtime.getURL('gate.html');
 const LEAVING_MS = 3000;
@@ -40,7 +40,7 @@ chrome.webNavigation.onHistoryStateUpdated.addListener(async ({ tabId, frameId, 
 function cover(tabId) {
   return chrome.scripting.executeScript({
     target: { tabId },
-    files: ['rules.js', 'gate-ui.js', 'overlay.js'],
+    files: ['rules.js', 'strings.js', 'gate-ui.js', 'overlay.js'],
     injectImmediately: true,
   }).catch(() => {}); // the tab is gone or cannot be scripted
 }
@@ -54,10 +54,9 @@ async function sync() {
   const resting = Pausa.onBreak(state);
   const mins = resting ? Pausa.breakMinutesLeft(state) : Pausa.minutesLeft(state);
   chrome.action.setBadgeText({ text: !on ? '' : mins === null ? '∞' : String(mins) });
-  chrome.action.setTitle({
-    title: !on ? 'Pausa' : resting ? `Focus desactivado ${mins} min más`
-      : mins === null ? 'Focus encendido' : `Focus: quedan ${mins} min`,
-  });
+  const text = PausaText.get(state.lang);
+  const status = !on ? text.focusOff : resting ? text.onBreak(mins) : mins === null ? text.focusOn : text.left(mins);
+  chrome.action.setTitle({ title: `Pausa: ${status}` });
   if (!on) return;
 
   chrome.action.setBadgeBackgroundColor({ color: resting ? '#DCE6EA' : '#F5B82E' });

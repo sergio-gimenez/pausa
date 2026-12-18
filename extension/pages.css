@@ -10,7 +10,7 @@ body { margin: 0; background: var(--base); color: var(--ink); font: 400 15px/1.4
 h1 { margin: 0; font-weight: 650; line-height: 1.1; letter-spacing: -0.02em; }
 p { margin: 0; }
 [hidden] { display: none !important; }
-button, input, textarea { font: inherit; color: var(--ink); }
+button, input, select, textarea { font: inherit; color: var(--ink); }
 button {
   min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 8px;
   background: transparent; font-weight: 600; cursor: pointer;
@@ -43,10 +43,12 @@ button.plain {
 .options h1 { font-size: 34px; }
 .options label { display: block; margin-top: 28px; font-weight: 600; }
 .options .hint { margin-top: 4px; }
-.options textarea, .options input {
+.options textarea, .options input, .options select {
   margin-top: 8px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 8px; background: transparent;
 }
 .options textarea { display: block; width: 100%; min-height: 220px; resize: vertical; line-height: 1.6; }
 .options input { width: 96px; }
+.options select { display: block; min-height: 48px; }
+.options option { background: var(--base); }
 .options button { margin-top: 32px; }
 .options output { display: block; min-height: 1.45em; margin-top: 12px; }

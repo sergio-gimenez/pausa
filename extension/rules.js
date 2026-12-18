@@ -10,6 +10,7 @@ globalThis.Pausa ??= (() => {
     focusFrom: 0,
     focusUntil: 0,
     breakUntil: 0, // focus switched off for a while; it comes back by itself
+    lang: 'auto', // 'auto', 'es' or 'en'
     noticeSeen: false, // the popup explained what is read, before the first focus
     grants: {}, // site -> timestamp until which it is open
   };

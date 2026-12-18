@@ -1,0 +1,4 @@
+{
+  "description": { "message": "Con el focus encendido, espera unos segundos antes de entrar en las webs de tu lista." },
+  "toggle": { "message": "Encender o apagar el focus" }
+}

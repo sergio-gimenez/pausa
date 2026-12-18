@@ -29,7 +29,7 @@
   document.addEventListener('play', (e) => silence(e.target), { capture: true, signal });
 
   PausaGate.mount(dialog, {
-    question: `¿Seguro que quieres seguir en ${site}?`,
+    question: PausaText.get(state.lang).askStay(site),
     state,
     signal,
     onBack: () => chrome.runtime.sendMessage({ type: 'leave-covered' }),

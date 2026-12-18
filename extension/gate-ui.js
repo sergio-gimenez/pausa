@@ -42,11 +42,12 @@ globalThis.PausaGate ??= (() => {
     sheet.replaceSync(CSS);
     root.getRootNode().adoptedStyleSheets = [sheet];
 
+    const text = PausaText.get(state.lang);
     const level = el('div', { className: 'level' });
     const status = el('p');
-    const back = el('button', { className: 'back', type: 'button', textContent: 'Volver', autofocus: true, onclick: onBack });
+    const back = el('button', { className: 'back', type: 'button', textContent: text.back, autofocus: true, onclick: onBack });
     const enter = el('button', {
-      type: 'button', textContent: `Entrar ${state.allowMins} min`, disabled: true,
+      type: 'button', textContent: text.enter(state.allowMins), disabled: true,
       onclick: () => { enter.disabled = true; onEnter(); },
     });
     root.append(el('div', { className: 'gate' },
@@ -58,8 +59,7 @@ globalThis.PausaGate ??= (() => {
 
     function describe(secs) {
       const mins = Pausa.minutesLeft(state);
-      const focus = mins === null ? '' : ` ${mins === 1 ? 'Queda 1 min' : `Quedan ${mins} min`} de focus.`;
-      status.textContent = (secs > 0 ? `Espera ${secs} s.` : 'Ya puedes entrar.') + focus;
+      status.textContent = [secs > 0 ? text.wait(secs) : text.ready, mins === null ? '' : text.focusLeft(mins)].join(' ');
     }
     function open() {
       clearInterval(timer);

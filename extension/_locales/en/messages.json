@@ -1,0 +1,4 @@
+{
+  "description": { "message": "While focus is on, wait a few seconds before opening the sites on your list." },
+  "toggle": { "message": "Turn focus on or off" }
+}

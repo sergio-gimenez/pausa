@@ -41,6 +41,13 @@ async def main():
             await p.goto(base + '/popup.html'); await settle(p, 400); return p
         state = lambda: sw.evaluate('Pausa.load()')
 
+        # Language: follows the browser (en-US here) unless one is chosen; the rest of the test runs in Spanish
+        check('both languages have the same texts', await sw.evaluate("JSON.stringify(Object.entries(PausaText.TEXT.es).map(([k, v]) => k + typeof v)) === JSON.stringify(Object.entries(PausaText.TEXT.en).map(([k, v]) => k + typeof v))"))
+        p = await popup(); check('follows the browser language', await p.locator('h1:visible').inner_text() == 'Focus is off'); await shot(p, 'popup-off-en'); await p.close()
+        o = await open_(base + '/options.html'); await shot(o, 'options-en')
+        await o.select_option('#lang', 'es'); await button(o, 'Save').click(); await settle(o, 300)
+        check('switches to Spanish', await button(o, 'Guardar').is_visible() and 'apagado' in await o.inner_text('#result')); await o.close()
+
         # Focus off
         draft = await open_('https://x.com/home'); check('focus off: x.com opens', not paused(draft))
         await draft.fill('#d', 'borrador')

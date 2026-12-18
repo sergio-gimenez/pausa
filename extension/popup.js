@@ -1,11 +1,13 @@
 const $ = (id) => document.getElementById(id);
-const clock = (time) => new Date(time).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
 
 async function render() {
   const state = await Pausa.load();
   const on = Pausa.isFocus(state);
   const resting = Pausa.onBreak(state);
   const mins = Pausa.minutesLeft(state);
+  const text = PausaText.get(state.lang);
+  const clock = (time) => new Date(time).toLocaleTimeString(text.locale, { hour: '2-digit', minute: '2-digit' });
+  PausaText.fill(text);
   $('off').hidden = on;
   $('on').hidden = !on;
   $('notice').hidden = state.noticeSeen;
@@ -19,18 +21,18 @@ async function render() {
   $('breaks').hidden = resting;
   $('stop').classList.toggle('solid', !resting);
   if (resting) {
-    $('left').textContent = `Desactivado ${Pausa.breakMinutesLeft(state)} min`;
-    $('until').textContent = `Vuelve solo a las ${clock(state.breakUntil)}${mins === null ? '' : `, con ${mins} min por delante`}.`;
+    $('left').textContent = text.onBreak(Pausa.breakMinutesLeft(state));
+    $('until').textContent = text.backAt(clock(state.breakUntil), mins);
   } else if (on) {
-    $('left').textContent = mins === null ? 'Focus encendido' : mins === 1 ? 'Queda 1 min' : `Quedan ${mins} min`;
-    $('until').textContent = mins === null ? 'Hasta que lo apagues.' : `Hasta las ${clock(state.focusUntil)}.`;
+    $('left').textContent = mins === null ? text.focusOn : text.left(mins);
+    $('until').textContent = mins === null ? text.untilOff : text.until(clock(state.focusUntil));
   }
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const url = /^https?:/.test(tab?.url ?? '') ? new URL(tab.url) : null;
   const site = url && Pausa.parseSite(url.hostname);
   $('add').hidden = !state.noticeSeen || !site || Boolean(Pausa.matchSite(tab.url, state.sites));
-  $('add').textContent = `Añadir ${site} a la lista`;
+  $('add').textContent = text.add(site);
   $('add').onclick = () => Pausa.save({ sites: [...state.sites, site] });
 }
 

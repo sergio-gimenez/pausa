@@ -17,10 +17,10 @@ it does not block.
 </div>
 
 <p align="center">
-  <img src="store/1-pausa.png" alt="Pause screen asking in Spanish whether you are sure you want to open reddit.com, with a Go back button and an Enter button that is still disabled" width="80%">
+  <img src="store/en/1-pause.png" alt="Pause screen asking whether you are sure you want to open reddit.com, with a Go back button and an Enter button that is still disabled" width="80%">
 </p>
 
-The interface is in Spanish for now.
+Available in English and Spanish. It follows your browser's language, and you can choose another in the options.
 
 ## What it does
 
@@ -31,7 +31,7 @@ The interface is in Spanish for now.
 - **Your list, your times.** Whole sites (`reddit.com`) or only a part (`youtube.com/shorts`).
 
 <p align="center">
-  <img src="store/2-menu.png" alt="The extension's menu: start a focus, see the time left, switch it off for a while" width="80%">
+  <img src="store/en/2-menu.png" alt="The extension's menu: start a focus, see the time left, switch it off for a while" width="80%">
 </p>
 
 ## Install
@@ -54,12 +54,13 @@ Pausa makes no network requests, and its content security policy does not let it
 
 ## Development
 
-There is no build step. `python3 test/e2e.py` runs everything in a throwaway Chromium; it needs Playwright for Python, OpenSSL and `/usr/bin/chromium`. `./package.sh` builds the zip for the Chrome Web Store.
+There is no build step. `python3 test/e2e.py` runs everything in a throwaway Chromium; it needs Playwright for Python, OpenSSL and `/usr/bin/chromium`. `./package.sh` builds the zip for the Chrome Web Store, and `store/screenshots.py` redoes its images.
 
 | File | What it does |
 |---|---|
 | `extension/rules.js` | Settings, and which pages need a pause |
-| `extension/background.js` | Watches navigation, covers open tabs, handles "Volver" |
+| `extension/background.js` | Watches navigation, covers open tabs, handles "Go back" |
+| `extension/strings.js` | Interface texts, in both languages |
 | `extension/gate-ui.js` | The pause screen, used by `gate.*` and `overlay.js` |
 
 ## License

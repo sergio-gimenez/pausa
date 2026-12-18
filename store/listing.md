@@ -4,15 +4,31 @@ Upload `dist/pausa-<version>.zip` (run `./package.sh`). Copy each field from her
 
 ## Store listing
 
-- **Language:** Spanish
+- **Default language:** English. Add **Spanish** as a second language with its own description and screenshots.
 - **Category:** Productivity / Workflow & planning (or the closest one)
 - **Store icon:** `extension/icons/128.png`
-- **Screenshots:** `1-pausa.png`, `2-menu.png`, `3-oscuro.png`, `4-opciones.png`
-- **Small promo tile:** `promo-440x280.png`
+- **Screenshots:** the four numbered images in `en/` and, for Spanish, in `es/`
+- **Small promo tile:** `en/promo-440x280.png` (the store takes only one, for every language)
 - **Homepage URL:** https://github.com/sergio-gimenez/pausa
 - **Support URL:** https://github.com/sergio-gimenez/pausa/issues
 
-**Description**
+**Description (English)**
+
+> Pausa gives you five seconds to think twice before opening a site that distracts you.
+>
+> Turn focus on and, when you open a site on your list, you get a waiting screen. When the countdown ends, you decide: go back, or enter for 5 minutes. It does not block anything, it just keeps you from going in without noticing.
+>
+> • Focus for 25, 50 or 90 minutes, or until you turn it off. Alt+Shift+F does it too.
+> • Pages you already had open are covered, not reloaded: you do not lose what you were writing, and videos pause.
+> • Switch it off for 30 minutes or 1 hour. Focus comes back by itself, and the break does not use up your focus time.
+> • Choose your sites, the seconds to wait and the minutes inside. You can list just a part of a site, such as youtube.com/shorts.
+> • Light and dark mode. English and Spanish.
+>
+> Privacy: while focus is on, Pausa checks the address of the pages you open to see if they are on your list. It does not keep it, and it never leaves your browser. No accounts, no analytics, no ads.
+>
+> Open source: https://github.com/sergio-gimenez/pausa
+
+**Description (Spanish)**
 
 > Pausa te da cinco segundos para pensártelo antes de entrar en una web que te distrae.
 >
@@ -22,7 +38,7 @@ Upload `dist/pausa-<version>.zip` (run `./package.sh`). Copy each field from her
 > • Las páginas que ya tenías abiertas se tapan sin recargarse: no pierdes lo que estabas escribiendo, y los vídeos se paran.
 > • Desactívalo 30 minutos o 1 hora. El focus vuelve solo y ese rato no te descuenta tiempo.
 > • Elige tus webs, los segundos de espera y los minutos de acceso. Puedes poner solo una parte de una web, como youtube.com/shorts.
-> • Modo claro y oscuro.
+> • Modo claro y oscuro. En español e inglés.
 >
 > Privacidad: con el focus encendido, Pausa mira la dirección de las páginas que abres para saber si están en tu lista. No la guarda y no sale de tu navegador. Sin cuentas, sin analítica y sin publicidad.
 >
