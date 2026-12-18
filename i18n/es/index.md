@@ -1,5 +1,5 @@
 ---
-title: Pausa
+title: Cinco segundos para pensártelo
 description: Cinco segundos para pensártelo antes de entrar en una web que te distrae. Modo focus para Brave, Chrome y Chromium.
 hide:
   - navigation

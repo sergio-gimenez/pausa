@@ -1,5 +1,5 @@
 ---
-title: Pausa
+title: Five seconds to think twice
 description: Five seconds to think twice before opening a distracting site. Focus mode for Brave, Chrome and Chromium.
 hide:
   - navigation
