@@ -15,7 +15,7 @@ globalThis.PausaGate ??= (() => {
     .level { position: fixed; inset: 0; background: var(--level); transform-origin: bottom; }
     h1, p, .actions { position: relative; margin: 0; }
     h1 {
-      max-width: 17ch; overflow-wrap: anywhere; text-wrap: balance;
+      max-width: 20ch; overflow-wrap: anywhere; text-wrap: balance;
       font-size: clamp(34px, 7.5vmin, 80px); font-weight: 650; line-height: 1.06; letter-spacing: -0.025em;
     }
     p { margin-top: 24px; font-variant-numeric: tabular-nums; }

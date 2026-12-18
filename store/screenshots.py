@@ -1,4 +1,4 @@
-"""Regenerates the store images in store/es and store/en. Real screens; only the frame around the menus is added."""
+"""Regenerates the store images in store/es and store/en, and the menus in docs/assets. Real screens; only the frame around the menus is added."""
 import asyncio, base64, pathlib, subprocess, tempfile, time
 from playwright.async_api import async_playwright
 R=pathlib.Path(__file__).resolve().parent.parent; T=pathlib.Path(tempfile.mkdtemp(prefix='pausa-'))
@@ -25,15 +25,19 @@ async def main():
         async def pop(key,h):
             p=await ctx.new_page(); await p.set_viewport_size({'width':300,'height':h}); await p.goto(base+'/popup.html'); await p.wait_for_timeout(500)
             cdp=await ctx.new_cdp_session(p); await cdp.send('Emulation.setDeviceMetricsOverride',{'width':300,'height':h,'deviceScaleFactor':2,'mobile':False}); await p.wait_for_timeout(300)
-            pops[key]=uri(base64.b64decode((await cdp.send('Page.captureScreenshot',{'format':'png'}))['data'])); await p.close()
+            pops[key]=uri(base64.b64decode((await cdp.send('Page.captureScreenshot',{'format':'png'}))['data']))
+            for scheme in ('light','dark') if lang=='en' else ():
+                await p.emulate_media(color_scheme=scheme); await p.wait_for_timeout(200)
+                (R/'docs/assets'/f'menu-{key}-{scheme}.png').write_bytes(base64.b64decode((await cdp.send('Page.captureScreenshot',{'format':'png'}))['data']))
+            await p.close()
         await pop('off',230); await sw.evaluate("Pausa.start(50).then(Pausa.load).then(s=>Pausa.save({focusFrom:s.focusFrom-17*60000,focusUntil:s.focusUntil-17*60000}))"); await asyncio.sleep(.6)
         await pop('on',300); await gate('https://www.reddit.com/','light',1900,'1-pause.png'); await gate('https://www.youtube.com/','dark',2300,'3-dark.png')
-        await sw.evaluate('Pausa.takeBreak(30)'); await asyncio.sleep(.6); await pop('rest',300)
+        await sw.evaluate('Pausa.takeBreak(30)'); await asyncio.sleep(.6); await pop('break',300)
         o=await ctx.new_page(); await o.goto(base+'/options.html'); await o.wait_for_timeout(500); await o.screenshot(path=str(R/'store'/lang/'4-options.png'))
         c=await ctx.new_page()
         await c.set_content(f'''<style>body{{margin:0;height:800px;background:#1B2440;color:#F6EBD0;font:400 22px/1.4 system-ui;display:grid;grid-template-columns:repeat(3,320px);gap:56px;justify-content:center;align-content:center;align-items:start}}
           h2{{margin:0 0 20px;font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.15}} img{{width:320px;border-radius:12px;display:block}}</style>
-          <div><h2>{FRAME[lang][0]}</h2><img src="{pops['off']}"></div><div><h2>{FRAME[lang][1]}</h2><img src="{pops['on']}"></div><div><h2>{FRAME[lang][2]}</h2><img src="{pops['rest']}"></div>''')
+          <div><h2>{FRAME[lang][0]}</h2><img src="{pops['off']}"></div><div><h2>{FRAME[lang][1]}</h2><img src="{pops['on']}"></div><div><h2>{FRAME[lang][2]}</h2><img src="{pops['break']}"></div>''')
         await c.wait_for_timeout(400); await c.screenshot(path=str(R/'store'/lang/'2-menu.png'))
         await c.set_viewport_size({'width':440,'height':280})
         await c.set_content('''<style>body{margin:0;width:440px;height:280px;background:linear-gradient(#DCE6EA 0 42%,#F5B82E 42%);color:#1B2440;font-family:system-ui;box-sizing:border-box;padding:0 32px 30px;display:flex;flex-direction:column;justify-content:flex-end}

@@ -9,7 +9,7 @@ Upload `dist/pausa-<version>.zip` (run `./package.sh`). Copy each field from her
 - **Store icon:** `extension/icons/128.png`
 - **Screenshots:** the four numbered images in `en/` and, for Spanish, in `es/`
 - **Small promo tile:** `en/promo-440x280.png` (the store takes only one, for every language)
-- **Homepage URL:** https://github.com/sergio-gimenez/pausa
+- **Homepage URL:** https://pausa.sergiogimenez.com/
 - **Support URL:** https://github.com/sergio-gimenez/pausa/issues
 
 **Description (English)**
@@ -62,4 +62,4 @@ Upload `dist/pausa-<version>.zip` (run `./package.sh`). Copy each field from her
 
 **Data usage:** tick **Web history** (page addresses are compared with the list on the device; Google asks to disclose local-only use too). Nothing else. Then tick the three certifications: not sold, not used for unrelated purposes, not used for creditworthiness.
 
-**Privacy policy URL:** https://github.com/sergio-gimenez/pausa/blob/main/PRIVACY.md
+**Privacy policy URL:** https://pausa.sergiogimenez.com/privacy/

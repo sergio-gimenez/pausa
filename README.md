@@ -10,6 +10,8 @@ A small extension for Brave, Chrome and other Chromium browsers. While your focu
 is on, the sites on your list ask whether you really want to go in. It adds friction;
 it does not block.
 
+**[Try it on the website](https://pausa.sergiogimenez.com/)**
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Manifest V3](https://img.shields.io/badge/manifest-V3-1B2440)
 ![No network requests](https://img.shields.io/badge/network-none-F5B82E)
@@ -55,6 +57,8 @@ Pausa makes no network requests, and its content security policy does not let it
 ## Development
 
 There is no build step. `python3 test/e2e.py` runs everything in a throwaway Chromium; it needs Playwright for Python, OpenSSL and `/usr/bin/chromium`. `./package.sh` builds the zip for the Chrome Web Store, and `store/screenshots.py` redoes its images.
+
+The website is in `docs/`, made with [Zensical](https://zensical.org): `zensical serve` shows it. Its demo runs the extension's own pause screen.
 
 | File | What it does |
 |---|---|
