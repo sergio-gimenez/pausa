@@ -83,7 +83,7 @@ The amber goes down as the time passes. The minutes are also on the icon.
 
 **In English and Spanish.** It follows your browser's language, and you can choose the other one.
 
-[Get Pausa](start.md){ .md-button .md-button--primary }
+[Get Pausa](start.md){ .md-button .md-button--primary } [:simple-kofi: Buy me a coffee](https://ko-fi.com/sergiogimenez){ .md-button }
 
 </div>
 

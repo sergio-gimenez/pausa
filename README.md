@@ -15,6 +15,7 @@ it does not block.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Manifest V3](https://img.shields.io/badge/manifest-V3-1B2440)
 ![No network requests](https://img.shields.io/badge/network-none-F5B82E)
+[![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-FF6433?logo=kofi&logoColor=white)](https://ko-fi.com/sergiogimenez)
 
 </div>
 

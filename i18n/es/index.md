@@ -83,7 +83,7 @@ El ámbar baja a medida que pasa el tiempo. Los minutos también salen en el ico
 
 **En español e inglés.** Usa el idioma de tu navegador, y puedes elegir el otro.
 
-[Instalar Pausa](start.md){ .md-button .md-button--primary }
+[Instalar Pausa](start.md){ .md-button .md-button--primary } [:simple-kofi: Invítame a un café](https://ko-fi.com/sergiogimenez){ .md-button }
 
 </div>
 

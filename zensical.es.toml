@@ -74,6 +74,11 @@ lang = "es"
 icon = "fontawesome/brands/github"
 link = "https://github.com/sergio-gimenez/pausa"
 
+[[project.extra.social]]
+icon = "simple/kofi"
+name = "Invítame a un café"
+link = "https://ko-fi.com/sergiogimenez"
+
 [project.markdown_extensions]
 admonition = {}
 attr_list = {}
